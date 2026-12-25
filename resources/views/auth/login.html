@@ -1,0 +1,13 @@
+{{template "layout" .}}
+{{define "content"}}
+<h1 class="text-3xl font-bold">Log in</h1>
+<form method="post" action="{{route "login"}}" class="mt-6 max-w-sm space-y-4">
+    {{csrfField}}
+    
+    <label class="block">Email <input type="email" name="email" value="{{old "email"}}" class="field"></label>
+    {{with error "email"}}<p class="error">{{.}}</p>{{end}}
+    <label class="block">Password <input type="password" name="password" class="field"></label>
+    {{with error "password"}}<p class="error">{{.}}</p>{{end}}
+    <button class="btn">Log in</button>
+</form>
+{{end}}

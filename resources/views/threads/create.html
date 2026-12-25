@@ -1,0 +1,17 @@
+{{template "layout" .}}
+{{define "content"}}
+<h1 class="text-3xl font-bold">Start a thread</h1>
+<form method="post" action="{{route "threads.store"}}" class="mt-6 space-y-4">
+    {{csrfField}}
+    <label class="block">Category
+        <select name="category_id" class="field">
+            {{range .Categories}}<option value="{{.ID}}">{{.Name}}</option>{{end}}
+        </select>
+    </label>
+    <label class="block">Title <input name="title" value="{{old "title"}}" class="field"></label>
+    {{with error "title"}}<p class="error">{{.}}</p>{{end}}
+    <label class="block">Message <textarea name="body" rows="8" class="field">{{old "body"}}</textarea></label>
+    {{with error "body"}}<p class="error">{{.}}</p>{{end}}
+    <button class="btn">Post thread</button>
+</form>
+{{end}}
